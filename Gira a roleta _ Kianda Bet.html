@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gira a roleta | Kianda Bet</title>
+<style>
+:root{--azul:#0a2a9e;--azul-esc:#061a66;--azul-vivo:#1747e0;--amarelo:#ffd60a;--branco:#fff;--verde:#19d36b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--azul:#0a2a9e}}
+:root[data-theme="dark"]{--azul:#0a2a9e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,var(--azul-vivo),var(--azul) 45%,var(--azul-esc));color:var(--branco);font-family:"Arial Black","Segoe UI",Arial,sans-serif;text-align:center;padding:20px 16px 28px}
+.marca{font-size:2rem;font-weight:900;letter-spacing:-1px;font-style:italic}
+.marca b{color:var(--amarelo)}
+.marca small{display:block;font:600 .8rem Arial,sans-serif;font-style:normal;letter-spacing:0}
+h1{margin:14px auto 4px;font-size:clamp(1.9rem,8vw,3rem);line-height:1;font-style:italic;text-transform:uppercase;max-width:560px}
+h1 span{color:var(--amarelo)}
+.sub{font:600 1rem Arial,sans-serif;margin:0 0 18px}
+.roda-caixa{position:relative;width:min(90vw,440px);margin:0 auto}
+.seta{position:absolute;left:50%;top:-10px;transform:translateX(-50%);border-left:17px solid transparent;border-right:17px solid transparent;border-top:36px solid var(--amarelo);filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));z-index:3}
+#roda{width:100%;display:block;border-radius:50%;box-shadow:0 0 0 8px var(--azul-vivo),0 0 0 11px var(--branco),0 0 34px 10px rgba(80,140,255,.85)}
+#girar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:23%;aspect-ratio:1;border-radius:50%;border:5px solid var(--azul-vivo);background:var(--amarelo);color:var(--azul);font:900 clamp(.7rem,3.4vw,1rem) Arial,sans-serif;cursor:pointer;z-index:2;box-shadow:0 0 0 4px var(--branco),0 6px 14px rgba(0,0,0,.5)}
+#girar:focus-visible,.cta:focus-visible{outline:4px solid var(--branco);outline-offset:3px}
+#girar:disabled{opacity:.75;cursor:default}
+#som{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:20px;padding:8px 12px;font-size:1rem;cursor:pointer}
+.att{max-width:440px;margin:26px auto 0;border:3px solid var(--amarelo);border-radius:16px;background:rgba(0,8,45,.55);padding:14px 16px;font:600 .95rem/1.45 Arial,sans-serif;text-align:left;box-shadow:0 0 20px rgba(255,214,10,.25)}
+.att strong{display:block;color:var(--amarelo);font:900 1.15rem Arial,sans-serif;margin-bottom:6px}
+.att p{margin:0}
+.lega{font:12px/1.4 Arial,sans-serif;max-width:480px;margin:24px auto 0;opacity:.9}
+.lega b{display:inline-block;border:2px solid #ff3b3b;border-radius:50%;padding:3px 6px;margin-right:6px;font-size:13px}
+dialog{border:0;border-radius:22px;padding:26px 20px 22px;max-width:380px;width:90vw;background:linear-gradient(160deg,var(--azul-vivo),var(--azul-esc));color:var(--branco);box-shadow:0 0 0 4px var(--amarelo),0 24px 70px rgba(0,0,0,.65);text-align:center;overflow:hidden}
+dialog::backdrop{background:rgba(0,8,45,.75)}
+dialog h2{margin:0;font-size:1.15rem;text-transform:uppercase}
+.premio{margin:12px 0 4px;padding:16px 10px;border-radius:16px;background:var(--amarelo);color:var(--azul);font-size:clamp(1.6rem,8vw,2.2rem);line-height:1.05;text-transform:uppercase;font-style:italic;box-shadow:inset 0 -5px 0 rgba(0,0,0,.15);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.fase{min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;font-family:Arial,sans-serif}
+.proc-txt{font-weight:700;font-size:1rem}
+.barra{width:100%;height:12px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amarelo),var(--verde));border-radius:8px;transition:width 3.2s ease-in-out}
+.ok{font-weight:700;color:var(--verde);font-size:1.05rem}
+.cta{display:block;width:100%;background:var(--verde);color:#04331a;text-decoration:none;font:900 1.05rem Arial,sans-serif;padding:15px 12px;border-radius:14px;box-shadow:0 5px 0 #0c8a45;animation:pulsa 1.4s ease-in-out infinite}
+@keyframes pulsa{50%{transform:scale(1.04)}}
+.dep{font:700 .95rem/1.35 Arial,sans-serif;background:rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;margin:0}
+.dep b{color:var(--amarelo)}
+.nota{font:11px/1.4 Arial,sans-serif;opacity:.8;margin:12px 0 0}
+[hidden]{display:none!important}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf s{position:absolute;top:-20px;width:9px;height:14px;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.cta{animation:none}.conf{display:none}}
+</style>
+</head>
+<body>
+<button id="som" type="button" aria-label="Ligar ou desligar o som">🔊</button>
+<div class="marca">K<i>ianda</i><b>bet</b><small>Aposta com Responsabilidade</small></div>
+<h1>Gira a roleta<br><span>e leva o teu prémio</span></h1>
+<p class="sub">Mimo de boas-vindas de desporto até 50.000 KZ</p>
+
+<div class="roda-caixa">
+  <div class="seta"></div>
+  <svg id="roda" viewBox="-200 -200 400 400" role="img" aria-label="Roleta com dez prémios"></svg>
+  <button id="girar" type="button">GIRAR</button>
+</div>
+
+<div class="att" role="note"><strong>⚠️ ATENÇÃO</strong><p>O bónus só é creditado nas contas de quem faz apostas. Por isso, se abrires a tua conta agora, tens de começar a apostar. Passados alguns dias, até uma semana, o teu bónus é creditado na tua conta.</p></div>
+
+<p class="lega"><b>18+</b>Joga com moderação. O jogo é para maiores de 18 anos. Proibido a menores de 18 anos.</p>
+
+<dialog id="res" aria-labelledby="tit">
+  <div class="conf" id="conf"></div>
+  <h2 id="tit">Parabéns! Ganhaste:</h2>
+  <div class="premio" id="premio"></div>
+  <div class="fase" id="f1" hidden>
+    <div class="proc-txt" id="ptxt">A processar o teu bónus…</div>
+    <div class="barra"><i id="bar"></i></div>
+  </div>
+  <div class="fase" id="f2" hidden>
+    <div class="ok">✔ Bónus validado e pronto a resgatar</div>
+    <a class="cta" href="https://kiandabet.co.ao/affiliates/?btag=2811324" target="_blank" rel="noopener sponsored">Abrir conta na Kianda Bet para resgatar o teu bónus</a>
+    <p class="dep"><b>ATT:</b> Ainda não tens conta na Kianda Bet? Clica em “Abrir conta” e depois em “Inscrever”. No código promocional, não metas nada: deixa em branco.</p>
+    
+  </div>
+  <p class="nota">Prémio sujeito aos termos e condições da Kianda Bet. Aposta com moderação. +18.</p>
+</dialog>
+
+<script>
+(function(){
+var L=[["100 RODADAS","GRÁTIS","100 Rodadas Grátis no Aviator"],["5 mil","KZ","5 mil KZ"],["BÓNUS","500.000 KZ","Bónus de 500.000 KZ"],["50 mil","KZ","50 mil KZ"],["BÓNUS","50%","Bónus de 50%"],["10 mil","KZ","10 mil KZ"],["FICHA","GRÁTIS","Bónus de Ficha Grátis"],["200 mil","KZ","200 mil KZ"],["BÓNUS","25.000 KZ","Bónus de 25.000 KZ"],["100 mil","KZ","100 mil KZ"]];
+var N=L.length,A=360/N,NS="http://www.w3.org/2000/svg";
+var svg=document.getElementById("roda");
+function pt(a,r){var t=a*Math.PI/180;return[(r*Math.sin(t)).toFixed(2),(-r*Math.cos(t)).toFixed(2)];}
+function el(n,at){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);return e;}
+for(var i=0;i<N;i++){
+  var p0=pt(i*A-A/2,196),p1=pt(i*A+A/2,196),am=i%2===0;
+  svg.appendChild(el("path",{d:"M0 0L"+p0[0]+" "+p0[1]+"A196 196 0 0 1 "+p1[0]+" "+p1[1]+"Z",fill:am?"#ffd60a":"#0a2a9e",stroke:"#fff","stroke-width":2}));
+  var g=el("g",{transform:"rotate("+(i*A-90)+")"});
+  [[L[i][0],-7],[L[i][1],9]].forEach(function(l){
+    var t=el("text",{x:122,y:l[1],"text-anchor":"middle","dominant-baseline":"central",fill:am?"#0a2a9e":"#ffd60a","font-family":"Arial,sans-serif","font-weight":900,"font-size":l[0].length>8?12:14});
+    t.textContent=l[0];g.appendChild(t);
+  });
+  svg.appendChild(g);
+  var d=pt(i*A+A/2,190);svg.appendChild(el("circle",{cx:d[0],cy:d[1],r:4,fill:"#fff"}));
+}
+/* som */
+var ac=null,mudo=false;
+function ctx(){if(!ac){var C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C();}if(ac&&ac.state==="suspended")ac.resume();return ac;}
+function nota(f,t0,dur,tipo,vol){var c=ctx();if(!c||mudo)return;var o=c.createOscillator(),g=c.createGain();o.type=tipo;o.frequency.value=f;
+  g.gain.setValueAtTime(vol,c.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t0+dur);
+  o.connect(g);g.connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+dur+.02);}
+function tick(){nota(1100,0,.04,"square",.07);}
+function festa(){[523,659,784,1047,784,1047,1319].forEach(function(f,k){nota(f,k*.11,.28,"triangle",.2);});}
+var sb=document.getElementById("som");
+sb.addEventListener("click",function(){mudo=!mudo;sb.textContent=mudo?"🔇":"🔊";});
+/* confetti */
+function confetti(){
+  var c=document.getElementById("conf");c.innerHTML="";
+  var cores=["#ffd60a","#19d36b","#ffffff","#4d8dff","#ff5c5c"];
+  for(var k=0;k<70;k++){var s=document.createElement("s");
+    s.style.left=Math.random()*100+"%";s.style.background=cores[k%5];
+    s.style.animationDuration=(1.8+Math.random()*1.8)+"s";s.style.animationDelay=(Math.random()*.6)+"s";
+    c.appendChild(s);}
+}
+/* giro */
+var rot=0,busy=false,btn=document.getElementById("girar"),dlg=document.getElementById("res");
+var f1=document.getElementById("f1"),f2=document.getElementById("f2"),bar=document.getElementById("bar"),ptxt=document.getElementById("ptxt");
+function seg(a){return Math.floor((-a+A/2)/A);}
+function girar(){
+  if(busy)return;busy=true;btn.disabled=true;ctx();
+  var i=Math.floor(Math.random()*N),alvo=-i*A+(Math.random()-.5)*A*.6;
+  var ini=rot,fim=ini+360*6+((((alvo-ini)%360)+360)%360),dur=5200,t0=null,ult=seg(ini);
+  function q(ts){
+    if(t0===null)t0=ts;
+    var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3.2);
+    rot=ini+(fim-ini)*e;svg.style.transform="rotate("+rot+"deg)";
+    var s=seg(rot);if(s!==ult){ult=s;tick();}
+    if(p<1){requestAnimationFrame(q);}else{rot=fim;resultado(i);}
+  }
+  requestAnimationFrame(q);
+}
+function resultado(i){
+  document.getElementById("premio").textContent=L[i][2];
+  f1.hidden=true;f2.hidden=true;bar.style.transition="none";bar.style.width="0";
+  if(dlg.showModal){dlg.showModal();}else{dlg.setAttribute("open","");}
+  festa();confetti();
+  setTimeout(function(){
+    f1.hidden=false;ptxt.textContent="A processar o teu bónus…";
+    void bar.offsetWidth;bar.style.transition="width 3.2s ease-in-out";bar.style.width="100%";
+    setTimeout(function(){ptxt.textContent="A validar o teu prémio…";},1500);
+    setTimeout(function(){f1.hidden=true;f2.hidden=false;nota(880,0,.15,"triangle",.2);nota(1175,.12,.25,"triangle",.2);},3400);
+  },2200);
+}
+btn.addEventListener("click",girar);
+})();
+</script>
+</body>
+</html>
